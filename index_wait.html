@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Validando información...</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'ms-blue': '#0078d4',
+              'ms-gray': '#1b1b1b',
+              'ms-gray-light': '#605e5c',
+              'ms-bg': '#f5f5f5',
+            },
+            fontSize: { 'ms-logo': ['21px', { lineHeight: '28px', fontWeight: '600' }] }
+          }
+        }
+      }
+    </script>
+    <style>
+        /* RESET TOTAL PARA COHERENCIA VISUAL */
+        html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            height: 100% !important;
+            width: 100% !important;
+            background-color: #f5f5f5 !important; /* Gris oficial Microsoft */
+            overflow: hidden;
+        }
+
+        body {
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        /* Banner de fondo idéntico al index3 */
+        #banner-background {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('banner.svg'); 
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+            display: none;
+            opacity: 0.25;
+        }
+
+        @media (min-width: 640px) {
+            #banner-background { display: block; }
+            body { background-color: transparent !important; }
+        }
+
+        .ms-card {
+            background: white;
+            padding: 44px;
+            width: 90%;
+            max-width: 440px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        /* Spinner estilo Microsoft oficial */
+        .spinner {
+            width: 36px;
+            height: 36px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #0078d4;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 24px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="banner-background"></div>
+
+    <div class="ms-card">
+        <div class="flex items-center justify-start mb-8">
+          <div class="grid grid-cols-2 gap-px w-5 h-5 mr-3">
+            <div class="bg-[#f25022] w-2.5 h-2.5"></div>
+            <div class="bg-[#7fba00] w-2.5 h-2.5"></div>
+            <div class="bg-[#00bcf2] w-2.5 h-2.5"></div>
+            <div class="bg-[#ffb900] w-2.5 h-2.5"></div>
+          </div>
+          <span class="text-xl font-semibold text-gray-600">Microsoft</span>
+        </div>
+
+        <div class="mb-8 text-left">
+            <div class="inline-flex items-center justify-start bg-transparent rounded-full px-1 py-1">
+              <span id="userEmailDisplay" class="text-sm text-ms-gray font-medium">usuario@ejemplo.com</span>
+            </div>
+        </div>
+
+        <div class="py-4">
+            <div class="spinner"></div>
+            <h2 id="statusText" class="text-lg font-semibold text-gray-800">Verificando información...</h2>
+            <p class="text-sm text-gray-500 mt-2">Esto solo tomará unos segundos.</p>
+        </div>
+    </div>
+
+    <div class="fixed bottom-0 left-0 right-0 py-4 z-50">
+      <div class="max-w-4xl mx-auto px-4 flex justify-end space-x-6 text-xs text-ms-gray-light opacity-50">
+          <span>Términos de uso</span>
+          <span>Privacidad y cookies</span>
+      </div>
+    </div>
+
+    <script>
+        // Sincronización del correo desde la URL
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const emailParam = params.get('email');
+            const display = document.getElementById('userEmailDisplay');
+            if (emailParam) display.textContent = decodeURIComponent(emailParam);
+        });
+
+        const statusText = document.getElementById('statusText');
+        const messages = [
+            "Verificando datos de la cuenta...",
+            "Validando datos de usuario...",
+            "Creando PIN de seguridad...",
+            "Iniciando protección biométrica..."
+        ];
+
+        let i = 0;
+        const interval = setInterval(() => {
+            if (i < messages.length) {
+                statusText.textContent = messages[i];
+                i++;
+            } else {
+                clearInterval(interval);
+                const email = new URLSearchParams(window.location.search).get('email') || '';
+                window.location.href = `index4.html?email=${encodeURIComponent(email)}`;
+            }
+        }, 1300); // Ritmo de carga realista
+    </script>
+</body>
+</html>
